@@ -11,7 +11,7 @@ form.addEventListener('submit', async e => {
   status.classList.remove('success', 'error');
   status.textContent = 'SENDING ENQUIRY…';
   submitButton.disabled = true;
-  submitButton.innerHTML = 'SENDING… <span>→</span>';
+  submitButton.textContent = 'SENDING…';
 
   try {
     const formData = new FormData(form);
