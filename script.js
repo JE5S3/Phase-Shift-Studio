@@ -1,11 +1,12 @@
 // Existing enquiry integration; blocked in this local draft by preview-guard.js and preview-server policy.
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
+const contactFallback = document.getElementById('contact-fallback');
+const submitButton = form.querySelector('button[type="submit"]');
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
 
-  const submitButton = form.querySelector('button[type="submit"]');
   const originalButtonHTML = submitButton.innerHTML;
 
   status.classList.remove('success', 'error');
@@ -58,6 +59,11 @@ form.addEventListener('submit', async e => {
 });
 
 
+
+// Only show the form after its POST handler is attached. A failed load leaves contact options visible.
+submitButton.disabled = false;
+form.hidden = false;
+contactFallback.hidden = true;
 
 // Progressive enhancement: all navigation, content and default prices exist in HTML.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
