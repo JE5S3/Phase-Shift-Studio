@@ -65,6 +65,35 @@ submitButton.disabled = false;
 form.hidden = false;
 contactFallback.hidden = true;
 
+// Show the promo only when it can be dismissed. The offer also remains in Pricing.
+(() => {
+  const banner = document.getElementById('new-business-banner');
+  if (!banner) return;
+  const dismissalKey = 'pss:new-business-offer:dismissed:v1';
+  try {
+    if (sessionStorage.getItem(dismissalKey) === '1') return;
+  } catch {
+    // The button still works for this page if storage is unavailable.
+  }
+
+  const close = banner.querySelector('button');
+  close.addEventListener('click', () => {
+    try {
+      sessionStorage.setItem(dismissalKey, '1');
+    } catch {
+      // Dismiss in the current page even if the browser denies storage.
+    }
+    const moveFocus = document.activeElement === close;
+    banner.hidden = true;
+    if (moveFocus) {
+      const heading = document.getElementById('hero-title');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    }
+  });
+  banner.hidden = false;
+})();
+
 // Progressive enhancement: all navigation, content and default prices exist in HTML.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');

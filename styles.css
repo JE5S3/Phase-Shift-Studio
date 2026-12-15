@@ -239,3 +239,22 @@ body:not(.js-ready) .pricing-toggle{display:none}
   .client-logo{height:74px;padding:7px}
   .client-logo img{max-height:60px}
 }
+
+/* New-business offer strip. It scrolls with the page, below the sticky nav. */
+.new-business-banner{background:#211215;border-bottom:1px solid #a53842;color:var(--white)}
+.new-business-banner-inner{width:min(1280px,calc(100% - 68px));margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 18px;align-items:center;padding-block:8px}
+.new-business-banner-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;font-size:14px;line-height:1.45}
+.new-business-banner-copy strong{font-weight:800}
+.new-business-banner-copy p span{color:#ded1d5}
+.new-business-banner-label{color:#ffadb3;font:700 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.new-business-banner-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:.24em;justify-self:start}
+.new-business-banner-link:hover{color:#ffadb3}
+.new-business-banner-close{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid #98777d;border-radius:4px;font:400 24px/1 Arial,sans-serif}
+.new-business-banner-close:hover{background:#4b242d}
+@media(max-width:700px){
+  .new-business-banner-inner{width:calc(100% - 32px);grid-template-columns:minmax(0,1fr) 44px;gap:0 12px;padding-block:10px 4px}
+  .new-business-banner-copy{grid-area:1/1;font-size:13px}
+  .new-business-banner-copy p span{display:block;font-size:12px}
+  .new-business-banner-link{grid-area:2/1}
+  .new-business-banner-close{grid-area:1/2/3/3;align-self:start}
+}
