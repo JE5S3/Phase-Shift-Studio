@@ -77,6 +77,13 @@ contactFallback.hidden = true;
   }
 
   const close = banner.querySelector('button');
+  const topStack = banner.closest('.site-top');
+  const page = document.documentElement;
+  const syncOffset = () => {
+    page.style.setProperty('--promo-stack-height', Math.ceil(topStack.getBoundingClientRect().height) + 'px');
+  };
+  const stackObserver = new ResizeObserver(syncOffset);
+
   close.addEventListener('click', () => {
     try {
       sessionStorage.setItem(dismissalKey, '1');
@@ -85,13 +92,15 @@ contactFallback.hidden = true;
     }
     const moveFocus = document.activeElement === close;
     banner.hidden = true;
-    if (moveFocus) {
-      const heading = document.getElementById('hero-title');
-      heading?.setAttribute('tabindex', '-1');
-      heading?.focus({ preventScroll: true });
-    }
+    stackObserver.disconnect();
+    page.classList.remove('promo-is-visible');
+    page.style.removeProperty('--promo-stack-height');
+    if (moveFocus) topStack.querySelector('.site-header .brand')?.focus({ preventScroll: true });
   });
   banner.hidden = false;
+  syncOffset();
+  page.classList.add('promo-is-visible');
+  stackObserver.observe(topStack);
 })();
 
 // Progressive enhancement: all navigation, content and default prices exist in HTML.

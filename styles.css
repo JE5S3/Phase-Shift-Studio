@@ -240,7 +240,12 @@ body:not(.js-ready) .pricing-toggle{display:none}
   .client-logo img{max-height:60px}
 }
 
-/* Keep the banner in normal flow so it scrolls away below the sticky nav. */
+/* Pin the header and promo as a single stack, without overlapping the navigation. */
+.site-top{display:flow-root}
+.js-ready .site-top{position:sticky;top:0;z-index:100}
+.js-ready .site-top .site-header{position:relative;top:auto}
+html.promo-is-visible{scroll-padding-top:calc(var(--promo-stack-height,0px) + 16px)}
+@media print{.site-top{display:none}}
 .new-business-banner{position:relative;width:min(1280px,calc(100% - 48px));margin:12px auto 0;border:1px solid #a94b57;border-radius:8px;background:#211215;color:var(--white)}
 .new-business-banner::after{content:'';position:absolute;inset:-1px;pointer-events:none;border:1px solid #ff8190;border-radius:inherit;box-shadow:0 0 5px #ff586b99,0 0 13px #f64c6455,inset 0 0 7px #fa4c602e;opacity:.43}
 @media(prefers-reduced-motion:no-preference){
